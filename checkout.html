@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./checkout.css" />
+  <title>Checkout - Voke Store</title>
+</head>
+<body>
+  <header>
+    <h1>Checkout</h1>
+    <p>Review your cart and complete your purchase</p>
+  </header>
+
+  <section class="checkout">
+    <table id="cart-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="total">
+      <h2>Total: $<span id="total">0</span></h2>
+      <button id="clear">Clear Cart</button>
+    </div>
+  </section>
+
+  <script>
+    const tbody = document.querySelector("#cart-table tbody");
+    const totalDisplay = document.getElementById("total");
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function renderCart() {
+      tbody.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${item.name}</td>
+          <td>$${item.price}</td>
+          <td><input type="number" min="1" value="${item.quantity}" data-index="${index}" class="qty-input"></td>
+          <td>$${subtotal}</td>
+          <td><button class="remove" data-index="${index}">X</button></td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      totalDisplay.textContent = total.toFixed(2);
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    // Quantity update
+    tbody.addEventListener("input", e => {
+      if (e.target.classList.contains("qty-input")) {
+        const index = e.target.dataset.index;
+        const newQty = parseInt(e.target.value);
+        cart[index].quantity = newQty;
+        renderCart();
+      }
+    });
+
+    // Remove item
+    tbody.addEventListener("click", e => {
+      if (e.target.classList.contains("remove")) {
+        const index = e.target.dataset.index;
+        cart.splice(index, 1);
+        renderCart();
+      }
+    });
+
+    document.getElementById("clear").addEventListener("click", () => {
+      localStorage.removeItem("cart");
+      cart = [];
+      renderCart();
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>

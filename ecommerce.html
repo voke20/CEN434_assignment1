@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./ecommerce.css" />
+  <title>Voke Store</title>
+</head>
+<body>
+  <header>
+    <h1>Voke Store</h1>
+    <p>Premium gadgets. Affordable prices.</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="checkout.html">Checkout</a></li>
+    </ul>
+  </nav>
+
+  <section class="products">
+    <div class="product">
+      <img src="https://via.placeholder.com/200x150" alt="Laptop">
+      <h3>Wireless Keyboard</h3>
+      <p class="price">$50</p>
+      <input type="number" min="1" value="1" class="quantity">
+      <button onclick="addToCart('Wireless Keyboard', 50, this)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://via.placeholder.com/200x150" alt="Mouse">
+      <h3>Bluetooth Mouse</h3>
+      <p class="price">$30</p>
+      <input type="number" min="1" value="1" class="quantity">
+      <button onclick="addToCart('Bluetooth Mouse', 30, this)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://via.placeholder.com/200x150" alt="Headphones">
+      <h3>Noise-Canceling Headphones</h3>
+      <p class="price">$120</p>
+      <input type="number" min="1" value="1" class="quantity">
+      <button onclick="addToCart('Noise-Canceling Headphones', 120, this)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://via.placeholder.com/200x150" alt="E-book">
+      <h3>Digital E-book</h3>
+      <p class="price">$10</p>
+      <input type="number" min="1" value="1" class="quantity">
+      <button onclick="addToCart('Digital E-book', 10, this)">Add to Cart</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Voke Store. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function addToCart(name, price, button) {
+      const quantityInput = button.parentElement.querySelector('.quantity');
+      const quantity = parseInt(quantityInput.value);
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.quantity += quantity;
+      } else {
+        cart.push({ name, price, quantity });
+      }
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${quantity} × ${name} added to cart!`);
+    }
+  </script>
+</body>
+</html>
